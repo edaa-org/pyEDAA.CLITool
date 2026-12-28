@@ -93,7 +93,7 @@ jobs:
         (
           mkdir -p install-ghdl
           cd install-ghdl
-          curl -L "https://github.com/ghdl/ghdl/releases/download/nightly/ghdl-llvm-7.0.0-dev-macos14-aarch64.tar.gz" | tar -xz --strip-components 1
+          curl -L "https://github.com/ghdl/ghdl/releases/download/nightly/ghdl-llvm-7.0.0-dev-macos15-aarch64.tar.gz" | tar -xz --strip-components 1
           (
             cd bin
             pwd
@@ -108,7 +108,7 @@ jobs:
         curl -L --output "ghdl.zip" "https://github.com/ghdl/ghdl/releases/download/nightly/ghdl-mcode-7.0.0-dev-ucrt64.zip"
         mkdir install-ghdl
         cd install-ghdl
-        unzip -q ../ghdl.zip
+        Expand-Archive -Path ../ghdl.zip -DestinationPath .
         #echo "Content of $((pwd).Path):"
         #dir
         cd ..
