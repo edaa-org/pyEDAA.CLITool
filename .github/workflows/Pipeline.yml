@@ -182,7 +182,7 @@ jobs:
       - ConfigParams
       - UnitTestingParams
       - UnitTesting
-    if: success() || failure()
+    if: ${{ !cancelled() }}
     with:
       coverage_report_json:   ${{ needs.ConfigParams.outputs.coverage_report_json }}
       coverage_report_html:   ${{ needs.ConfigParams.outputs.coverage_report_html }}
@@ -200,7 +200,7 @@ jobs:
       - ConfigParams
       - UnitTestingParams
       - UnitTesting
-    if: success() || failure()
+    if: ${{ !cancelled() }}
     with:
       testsuite-summary-name: ${{ needs.UnitTestingParams.outputs.package_fullname }}
       merged_junit_filename:  ${{ fromJson(needs.ConfigParams.outputs.unittest_merged_report_xml).filename }}
@@ -217,6 +217,10 @@ jobs:
       - UnitTestingParams
       - PublishTestResults
       - PublishCoverageResults
+    if: >-
+      !cancelled()
+       && needs.PublishTestResults.result == 'success'
+       && needs.PublishCoverageResults.result == 'success'
     with:
       python_version:         ${{ needs.UnitTestingParams.outputs.python_version }}
       coverage_report_json:   ${{ needs.ConfigParams.outputs.coverage_report_json }}
@@ -243,6 +247,9 @@ jobs:
     needs:
       - UnitTestingParams
       - Documentation
+    if: >-
+      !failure() && !cancelled()
+       && needs.Documentation.result == 'success'
     with:
       document:       ${{ needs.UnitTestingParams.outputs.package_fullname }}
       latex_artifact: ${{ fromJson(needs.UnitTestingParams.outputs.artifact_names).documentation_latex }}
