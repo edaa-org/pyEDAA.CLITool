@@ -3,20 +3,10 @@
 Dependencies
 ############
 
-.. |img-CLITool-lib-status| image:: https://img.shields.io/librariesio/release/pypi/pyEDAA.CLITool
-   :alt: Libraries.io status for latest release
-   :height: 22
-   :target: https://libraries.io/github/edaa-org/pyEDAA.CLITool
-.. |img-CLITool-vul-status| image:: https://img.shields.io/snyk/vulnerabilities/github/edaa-org/pyEDAA.CLITool
-   :alt: Snyk Vulnerabilities for GitHub Repo
-   :height: 22
-   :target: https://img.shields.io/snyk/vulnerabilities/github/edaa-org/pyEDAA.CLITool
+.. shields::
+   :pypi: pyEDAA.CLITool
 
-+------------------------------------------+------------------------------------------+
-| `Libraries.io <https://libraries.io/>`_  | Vulnerabilities Summary                  |
-+==========================================+==========================================+
-| |img-CLITool-lib-status|                 | |img-CLITool-vul-status|                 |
-+------------------------------------------+------------------------------------------+
+   lib-status
 
 .. hint::
 
