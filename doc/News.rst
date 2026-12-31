@@ -6,6 +6,22 @@ News
 See :gh:`pyEDAA.CLITool Release Pages <edaa-org/pyEDAA.CLITool/releases>` for detail release notes on every release.
 
 
+Version 0.6.0 (2026)
+********************
+
+.. topic:: :gh:`v0.6.0 - unreleased <edaa-org/pyEDAA.CLITool/releases/v0.6.0>`
+
+   .. rubric:: Changes
+
+   * pyTooling 10.10 and pyVHDLModel 0.48 are required.
+
+   .. rubric:: Documentation
+
+   * The documentation is built with pyTooling.Sphinx 1.6: the coverage reports use the full width of the page, and code
+     blocks have a copy button.
+   * The documentation is available as PDF again: the badges are drawn by directive ``shields`` of pyTooling.Sphinx.
+
+
 Version 0.5.0 (2026)
 ********************
 

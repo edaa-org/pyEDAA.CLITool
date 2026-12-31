@@ -3,20 +3,18 @@
 Dependencies
 ############
 
-.. |img-CLITool-lib-status| image:: https://img.shields.io/librariesio/release/pypi/pyEDAA.CLITool
-   :alt: Libraries.io status for latest release
-   :height: 22
-   :target: https://libraries.io/github/edaa-org/pyEDAA.CLITool
-.. |img-CLITool-vul-status| image:: https://img.shields.io/snyk/vulnerabilities/github/edaa-org/pyEDAA.CLITool
-   :alt: Snyk Vulnerabilities for GitHub Repo
-   :height: 22
-   :target: https://img.shields.io/snyk/vulnerabilities/github/edaa-org/pyEDAA.CLITool
+.. shields::
+   :pypi: pyEDAA.CLITool
 
-+------------------------------------------+------------------------------------------+
-| `Libraries.io <https://libraries.io/>`_  | Vulnerabilities Summary                  |
-+==========================================+==========================================+
-| |img-CLITool-lib-status|                 | |img-CLITool-vul-status|                 |
-+------------------------------------------+------------------------------------------+
+   lib-status
+
+.. hint::
+
+   The licenses and repositories in the dependency tables are what the package index publishes. Where it publishes one
+   wrongly or not at all, the license overrides shared by every repository correct it: the file of the latest release of
+   :gh:`pyTooling/PackageOverrides <pyTooling/PackageOverrides>`, read when this documentation is built. A corrected
+   entry is followed by a pencil (✎): hovering it shows the override's justification. A warning sign (⚠) shows a
+   finding on the license, e.g. a license text deviating from the license it names.
 
 .. _DEP/package:
 

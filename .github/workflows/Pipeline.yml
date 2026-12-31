@@ -1,4 +1,5 @@
 name: Pipeline
+run-name: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
 
 on:
   push:
@@ -92,7 +93,7 @@ jobs:
         (
           mkdir -p install-ghdl
           cd install-ghdl
-          curl -L "https://github.com/ghdl/ghdl/releases/download/nightly/ghdl-llvm-7.0.0-dev-macos14-aarch64.tar.gz" | tar -xz --strip-components 1
+          curl -L "https://github.com/ghdl/ghdl/releases/download/nightly/ghdl-llvm-7.0.0-dev-macos15-aarch64.tar.gz" | tar -xz --strip-components 1
           (
             cd bin
             pwd
@@ -107,7 +108,7 @@ jobs:
         curl -L --output "ghdl.zip" "https://github.com/ghdl/ghdl/releases/download/nightly/ghdl-mcode-7.0.0-dev-ucrt64.zip"
         mkdir install-ghdl
         cd install-ghdl
-        unzip -q ../ghdl.zip
+        Expand-Archive -Path ../ghdl.zip -DestinationPath .
         #echo "Content of $((pwd).Path):"
         #dir
         cd ..
@@ -181,7 +182,7 @@ jobs:
       - ConfigParams
       - UnitTestingParams
       - UnitTesting
-    if: success() || failure()
+    if: ${{ !cancelled() }}
     with:
       coverage_report_json:   ${{ needs.ConfigParams.outputs.coverage_report_json }}
       coverage_report_html:   ${{ needs.ConfigParams.outputs.coverage_report_html }}
@@ -199,7 +200,7 @@ jobs:
       - ConfigParams
       - UnitTestingParams
       - UnitTesting
-    if: success() || failure()
+    if: ${{ !cancelled() }}
     with:
       testsuite-summary-name: ${{ needs.UnitTestingParams.outputs.package_fullname }}
       merged_junit_filename:  ${{ fromJson(needs.ConfigParams.outputs.unittest_merged_report_xml).filename }}
@@ -216,6 +217,10 @@ jobs:
       - UnitTestingParams
       - PublishTestResults
       - PublishCoverageResults
+    if: >-
+      !cancelled()
+       && needs.PublishTestResults.result == 'success'
+       && needs.PublishCoverageResults.result == 'success'
     with:
       python_version:         ${{ needs.UnitTestingParams.outputs.python_version }}
       coverage_report_json:   ${{ needs.ConfigParams.outputs.coverage_report_json }}
@@ -242,6 +247,9 @@ jobs:
     needs:
       - UnitTestingParams
       - Documentation
+    if: >-
+      !failure() && !cancelled()
+       && needs.Documentation.result == 'success'
     with:
       document:       ${{ needs.UnitTestingParams.outputs.package_fullname }}
       latex_artifact: ${{ fromJson(needs.UnitTestingParams.outputs.artifact_names).documentation_latex }}

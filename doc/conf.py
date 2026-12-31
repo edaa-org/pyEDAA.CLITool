@@ -172,7 +172,6 @@ extensions = [
 	"sphinxcontrib.mermaid",
 # Other extensions
 	"sphinx_design",
-	"sphinx_copybutton",
 	"sphinx_autodoc_typehints",
 	"autoapi.sphinx",
 # User defined extensions
@@ -296,7 +295,6 @@ pyTooling_Dependency_Requirements = {
 	"packaging":     {"pyproject": True},
 	"publishing":    {"file":      "../dist/requirements.txt"},
 }
-pyTooling_Dependency_PackageOverrides = "Dependency.PackageOverrides.yaml"
 
 
 # ==============================================================================
