@@ -19,6 +19,7 @@ Version 0.6.0 (2026)
 
    * The documentation is built with pyTooling.Sphinx 1.6: the coverage reports use the full width of the page, and code
      blocks have a copy button.
+   * The documentation is available as PDF again: the badges are drawn by directive ``shields`` of pyTooling.Sphinx.
 
 
 Version 0.5.0 (2026)
